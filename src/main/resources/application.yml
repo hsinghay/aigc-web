@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: aigc-code
+  profiles:
+    active: local
+
+  # MySQL
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${IP}:${Port}/${DBName}?
+    username: ${DBUsername}
+    password: ${DBPassword}
+
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+
+# Knife4j 配置
+# springdoc-openapi项目配置
+springdoc:
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.aigcweb.controller
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+
+
+mybatis-plus:
+  configuration:
+    # MyBatis 配置
+    map-underscore-to-camel-case: false
+    #开发环境打印日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    # 全局配置
+    db-config:
+      # 数据库配置
+      id-type: auto
